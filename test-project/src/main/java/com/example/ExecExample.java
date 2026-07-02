@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.stream.Collectors;
 
-public class ContinuousExample {
+public class ExecExample {
     public static void doIt(Collection<String> changed) throws IOException {
         try (Writer out = new FileWriter(("build/continuous-main"))) {
             out.write(new Date().toString() + "\n" + String.join("\n", changed) + "\n");

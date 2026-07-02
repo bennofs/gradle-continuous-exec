@@ -1,6 +1,6 @@
 plugins {
     java
-    id("io.github.bennofs.continuous-exec").version("+")
+    id("io.github.bennofs.service").version("+")
 }
 
 dependencies {
@@ -22,17 +22,17 @@ val createDirTask by tasks.register("create-dir") {
     }
 }
 
-tasks.register<io.github.bennofs.gradle.continuous.ContinuousJavaExec>("example") {
-    /* here, all options from JavaExec are supported */
-    javaExec {
-        main = "com.example.ContinuousExample"
-        classpath = sourceSets["main"].runtimeClasspath
+tasks.register<io.github.bennofs.gradle.service.ServiceTask>("example") {
+    worker {
+        classpath.from(sourceSets.main.get().runtimeClasspath)
+        println("depends")
+        println(sourceSets["main"].runtimeClasspath.buildDependencies)
+        classpath.builtBy.forEach {
+            println(it.toString())
+        }
+        mainClass.set("com.example.WorkerExample")
     }
 
-    /* watch is used to specify the directories and files that are watched for changes
-     * only files listed here will be passed as changed paths to the daemon process,
-     * but a reload will also be triggered if any of the task dependencies change.
-     */
     watch.from("build/example-trigger")
     watch.from(createDirTask)
 }

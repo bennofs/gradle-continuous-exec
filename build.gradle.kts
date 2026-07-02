@@ -13,6 +13,11 @@ plugins {
     maven
 }
 
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = sourceCompatibility
+}
+
 repositories {
     // Use jcenter for resolving dependencies.
     // You can declare any Maven/Ivy/file repository here.
@@ -27,8 +32,8 @@ dependencies {
 gradlePlugin {
     // Define the plugin
     plugins.create("continuousExec") {
-        id = "io.github.bennofs.continuous-exec"
-        implementationClass = "io.github.bennofs.gradle.continuous.ContinuousExecPlugin"
+        id = "io.github.bennofs.service"
+        implementationClass = "io.github.bennofs.gradle.service.ServicePlugin"
         version = "0.1.2"
     }
 }

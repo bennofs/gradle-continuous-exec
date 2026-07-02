@@ -16,10 +16,10 @@ plugins {
 You can then define continuous java exec tasks:
 
 ```kotlin
-tasks.register<io.github.bennofs.gradle.continuous.ContinuousJavaExec>("example") {
+tasks.register<io.github.bennofs.gradle.service.linebased.ContinuousJavaExec>("example") {
     /* here, all options from JavaExec are supported */
     javaExec {
-        main = "com.example.ContinuousExample"
+        main = "com.example.ExecExample"
         classpath = sourceSets["main"].runtimeClasspath
     }
 
